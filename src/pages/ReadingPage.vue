@@ -4,7 +4,7 @@
       <div class="text-center">
         <div class="text-muted">{{ monthLabel(month) }} · หลังที่ {{ index + 1 }} จาก {{ rows.length }}</div>
         <div class="text-h4 text-weight-bold">{{ row.name }}</div>
-        <q-badge v-if="row.exempt" color="primary" class="q-pa-sm">ยกเว้นค่าน้ำ</q-badge>
+        <q-badge v-if="row.exempt" color="primary" class="q-pa-sm">{{ exemptLabel(row.exempt) }}</q-badge>
       </div>
 
       <ReadingForm
@@ -32,7 +32,7 @@ import { useQuasar } from 'quasar'
 import ReadingForm from '../components/reading/ReadingForm.vue'
 import { useMonth } from '../composables/useMonth.js'
 import { averageUnits, deleteReading, listMonthRows, saveReading } from '../db/readings.repo.js'
-import { baht, calcBill } from '../utils/calc.js'
+import { baht, calcBill, exemptLabel } from '../utils/calc.js'
 import { monthLabel } from '../utils/thaiDate.js'
 
 const route = useRoute()

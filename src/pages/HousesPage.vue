@@ -7,7 +7,7 @@
           <q-item-section avatar class="num text-muted">{{ h.sort_order }}</q-item-section>
           <q-item-section>
             <q-item-label class="text-weight-bold" :class="{ 'text-grey-6': !h.active }">{{ h.name }}</q-item-label>
-            <q-item-label v-if="h.exempt" class="text-primary">ยกเว้นค่าน้ำ</q-item-label>
+            <q-item-label v-if="h.exempt" class="text-primary">{{ exemptLabel(h.exempt) }}</q-item-label>
             <q-item-label v-if="!h.active" class="text-grey-7">เลิกใช้น้ำแล้ว</q-item-label>
           </q-item-section>
           <q-item-section side><q-icon name="edit" size="28px" /></q-item-section>
@@ -26,6 +26,7 @@ import { ref } from 'vue'
 import { useQuasar } from 'quasar'
 import HouseFormDialog from '../components/house/HouseFormDialog.vue'
 import { listHouses, nextSortOrder, saveHouse } from '../db/houses.repo.js'
+import { exemptLabel } from '../utils/calc.js'
 
 const $q = useQuasar()
 const houses = ref(listHouses())

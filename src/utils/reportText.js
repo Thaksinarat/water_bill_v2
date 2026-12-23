@@ -1,4 +1,4 @@
-import { baht } from './calc.js'
+import { baht, exemptLabel } from './calc.js'
 import { monthLabel } from './thaiDate.js'
 
 export function buildReportText ({ villageName, month, rows, summary }) {
@@ -20,7 +20,7 @@ export function buildReportText ({ villageName, month, rows, summary }) {
     '',
     'รายละเอียดแต่ละบ้าน',
     ...rows.filter((r) => r.done).map(
-      (r, i) => `${i + 1}. ${r.name} : ${r.units} หน่วย = ${baht(r.total)} บาท${r.exempt ? ' (ยกเว้นค่าน้ำ)' : ''}`,
+      (r, i) => `${i + 1}. ${r.name} : ${r.units} หน่วย = ${baht(r.total)} บาท${r.exempt ? ` (${exemptLabel(r.exempt)})` : ''}`,
     ),
   ]
   return lines.join('\n')

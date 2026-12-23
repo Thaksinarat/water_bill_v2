@@ -13,7 +13,7 @@ export function saveHouse (house) {
   const values = [
     house.name.trim(),
     Number(house.sort_order),
-    house.exempt ? 1 : 0,
+    Number(house.exempt) || 0,
     house.active ? 1 : 0,
     Number(house.start_reading) || 0,
   ]

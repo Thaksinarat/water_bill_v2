@@ -12,7 +12,7 @@
         <template v-if="row.done">{{ row.prev }} → {{ row.curr }} ({{ row.units }} หน่วย)</template>
         <template v-else>เลขเดือนก่อน {{ row.prev }}</template>
       </q-item-label>
-      <q-item-label v-if="row.exempt" class="text-primary">ยกเว้นค่าน้ำ</q-item-label>
+      <q-item-label v-if="row.exempt" class="text-primary">{{ exemptLabel(row.exempt) }}</q-item-label>
     </q-item-section>
     <q-item-section side>
       <div v-if="row.done" class="text-h6 text-weight-bold num text-dark">{{ baht(row.total) }} ฿</div>
@@ -22,6 +22,6 @@
 </template>
 
 <script setup>
-import { baht } from '../../utils/calc.js'
+import { baht, exemptLabel } from '../../utils/calc.js'
 defineProps({ row: { type: Object, required: true } })
 </script>

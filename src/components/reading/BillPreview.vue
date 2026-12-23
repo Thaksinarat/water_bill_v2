@@ -6,7 +6,7 @@
         <span>ค่าน้ำ {{ row.exempt ? '(ยกเว้น)' : `(หน่วยละ ${baht(row.rate)})` }}</span>
         <span>{{ baht(bill.water) }} บาท</span>
       </div>
-      <div class="row justify-between"><span>ค่าบำรุงรักษา</span><span>{{ baht(row.fee) }} บาท</span></div>
+      <div class="row justify-between"><span>ค่าบำรุงรักษา</span><span>{{ baht(bill.feeCharged) }} บาท</span></div>
       <q-separator class="q-my-sm" />
       <div class="row justify-between items-baseline text-weight-bold">
         <span class="text-h6">ต้องจ่าย</span><span class="text-h4 text-primary">{{ baht(bill.total) }} บาท</span>

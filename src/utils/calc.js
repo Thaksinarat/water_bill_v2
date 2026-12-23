@@ -1,8 +1,15 @@
 // กติกาคิดเงินทั้งหมดอยู่ในไฟล์นี้
+// รูปแบบการยกเว้น (เก็บในคอลัมน์ exempt)
+export const EXEMPT = { NONE: 0, WATER: 1, ALL: 2 } // WATER = เก็บแค่ค่าบำรุง, ALL = ไม่เก็บเลย
+export const exemptLabel = (exempt) =>
+  ({ [EXEMPT.WATER]: 'ยกเว้นค่าน้ำ', [EXEMPT.ALL]: 'ยกเว้นค่าน้ำทั้งหมด' })[exempt] ?? ''
+
 export function calcBill ({ prev, curr, rate, fee, exempt }) {
   const units = curr - prev
   const water = exempt ? 0 : units * rate
-  return { units, water, total: water + fee }
+  // แยกจาก fee เพื่อให้ราคาค่าบำรุงที่บันทึกไว้ไม่หาย เมื่อยกเลิกการยกเว้นภายหลัง
+  const feeCharged = exempt === EXEMPT.ALL ? 0 : fee
+  return { units, water, feeCharged, total: water + feeCharged }
 }
 
 export function summarize (rows, expenses) {
@@ -18,7 +25,7 @@ export function summarize (rows, expenses) {
     missing: rows.filter((r) => !r.done),
     units: sum('units'),
     water: sum('water'),
-    fees: sum('fee'),
+    fees: sum('feeCharged'),
     total,
     expenses: items,
     expenseTotal,

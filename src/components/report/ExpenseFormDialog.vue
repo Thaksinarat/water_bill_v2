@@ -50,7 +50,7 @@ const transferLabel = (row) => `โอนแล้ว: ${row.name}`
 // บ้านที่จดเลขแล้ว และยังไม่ถูกหักว่าโอน
 const houseOptions = computed(() =>
   props.rows
-    .filter((r) => r.done && !props.items.some((i) => i.label === transferLabel(r)))
+    .filter((r) => r.done && r.total > 0 && !props.items.some((i) => i.label === transferLabel(r)))
     .map((r) => ({ label: `${r.name} (${baht(r.total)} บาท)`, value: r })),
 )
 

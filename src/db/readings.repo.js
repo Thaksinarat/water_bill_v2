@@ -24,7 +24,7 @@ export function listMonthRows (month) {
     const done = row.curr !== null
     const rate = done ? row.rate : settings.rate
     const fee = done ? row.fee : settings.fee
-    const exempt = row.exempt === 1
+    const exempt = row.exempt
     return {
       ...row, rate, fee, exempt, done,
       ...(done ? calcBill({ prev: row.prev, curr: row.curr, rate, fee, exempt }) : {}),
@@ -50,7 +50,7 @@ export function saveReading (month, { id, prev, curr, rate, fee, exempt }) {
     run(
       `INSERT OR REPLACE INTO readings (month, house_id, prev, curr, rate, fee, exempt)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [month, id, prev, curr, rate, fee, exempt ? 1 : 0],
+      [month, id, prev, curr, rate, fee, Number(exempt) || 0],
     )
     // แก้เลขย้อนหลัง: เลข "ก่อนใช้" ของเดือนถัดไปต้องเปลี่ยนตาม
     if (old) {

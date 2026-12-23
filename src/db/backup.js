@@ -45,14 +45,14 @@ export function restoreBackup (data) {
     const firstMonth = {}
     for (const r of data.readings) {
       run('INSERT INTO readings (month, house_id, prev, curr, rate, fee, exempt) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [r.month, r.house_id, r.prev, r.curr, r.rate, r.fee, r.exempt ? 1 : 0])
+        [r.month, r.house_id, r.prev, r.curr, r.rate, r.fee, Number(r.exempt) || 0])
       if (!firstMonth[r.house_id] || r.month < firstMonth[r.house_id]) firstMonth[r.house_id] = r.month
     }
     for (const h of data.houses) {
       run(
         `INSERT INTO houses (id, name, sort_order, exempt, active, start_reading, start_month)
          VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [h.id, h.name, h.sort_order ?? h.id, h.exempt ? 1 : 0, h.active === 0 ? 0 : 1,
+        [h.id, h.name, h.sort_order ?? h.id, Number(h.exempt) || 0, h.active === 0 ? 0 : 1,
           h.start_reading ?? 0, h.start_month || firstMonth[h.id] || ''],
       )
     }
