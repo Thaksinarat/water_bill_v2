@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build:pwa",
+  "outputDirectory": "dist/pwa"
+}
